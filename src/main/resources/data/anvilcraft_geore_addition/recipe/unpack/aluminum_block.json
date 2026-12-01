@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:aluminum_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:aluminum_shard"
+    }
+  ]
+}

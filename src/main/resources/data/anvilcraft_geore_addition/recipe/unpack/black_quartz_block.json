@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:black_quartz_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:black_quartz_shard"
+    }
+  ]
+}

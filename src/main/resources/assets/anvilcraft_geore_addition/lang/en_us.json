@@ -1,3 +1,12 @@
 {
-  "component_content.anvilcraft.mod_name.anvilcraft_geore_addition": "AnvilCraft: GeOre Addition"
+  "component_content.anvilcraft.mod_name.anvilcraft_geore_addition": "AnvilCraft: GeOre Addition",
+  "block.geore.titanium_block": "Block Of Titanium GeOre",
+  "block.geore.budding_titanium": "Budding Titanium GeOre",
+  "block.geore.small_titanium_bud": "Small Titanium GeOre Bud",
+  "block.geore.medium_titanium_bud": "Medium Titanium GeOre Bud",
+  "block.geore.large_titanium_bud": "Large Titanium GeOre Bud",
+  "block.geore.titanium_cluster": "Titanium GeOre Cluster",
+  "block.geore.titanium_tinted_glass": "Titanium Tinted Glass",
+  "item.geore.titanium_shard": "Titanium GeOre Shard",
+  "item.geore.titanium_spyglass": "Titanium GeOre Spyglass"
 }
