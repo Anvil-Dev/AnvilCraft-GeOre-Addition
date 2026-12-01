@@ -1,0 +1,246 @@
+name: Create Multi-Version Releases
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 发布 tag 与构建版本，不带 v（例如 1.0.0）
+        type: string
+        required: true
+      dry_run:
+        description: 仅构建与校验，不创建 Release、不推送 Maven 或模组平台
+        type: boolean
+        default: false
+      generate_release_notes:
+        description: 使用 GitHub 自动生成发布说明
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anvilcraft-geore-addition-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.tag }}
+  DRY_RUN: ${{ inputs.dry_run }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.validate.outputs.version }}
+      matrix: ${{ steps.validate.outputs.matrix }}
+      prerelease: ${{ steps.validate.outputs.prerelease }}
+    steps:
+      - name: Validate tag
+        id: validate
+        run: |
+          set -euo pipefail
+          VERSION="${RELEASE_TAG}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\+[a-z][a-z0-9.-]*\.[0-9]+)?$ ]]; then
+            echo "Invalid release tag: $VERSION" >&2
+            exit 1
+          fi
+          if [[ "$VERSION" == *"+"* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          MATRIX='[{"line":"1.21.1","branch":"releases/1.21","java":"21"},{"line":"26.1.2","branch":"releases/26.1","java":"25"}]'
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+      - name: Reject existing release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "Release ${RELEASE_TAG} already exists" >&2
+            exit 1
+          fi
+
+  build:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    env:
+      BUILD_TYPE: release
+    steps:
+      - name: Checkout ${{ matrix.line }}
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
+          path: source
+          persist-credentials: false
+
+      - name: Setup Java ${{ matrix.java }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: ${{ matrix.java }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build
+        working-directory: source
+        run: ./gradlew build -Pmod_version="${RELEASE_TAG}" --console=plain
+
+      - name: Collect artifacts
+        shell: bash
+        env:
+          LINE: ${{ matrix.line }}
+        run: |
+          set -euo pipefail
+          mkdir -p "dist/${LINE}"
+          mapfile -t JARS < <(find source/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort)
+          mapfile -t SOURCES < <(find source/build/libs -maxdepth 1 -name '*-sources.jar' | sort)
+          if [[ ${#JARS[@]} -ne 1 || ${#SOURCES[@]} -ne 1 ]]; then
+            echo "Expected one main jar and one sources jar" >&2
+            ls -l source/build/libs >&2
+            exit 1
+          fi
+          cp "${JARS[0]}" "${SOURCES[0]}" "dist/${LINE}/"
+          ls -l "dist/${LINE}/"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-${{ matrix.line }}
+          path: dist/${{ matrix.line }}
+          if-no-files-found: error
+
+  seal:
+    needs: [prepare, build]
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          pattern: build-*
+          merge-multiple: true
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+          GENERATE_NOTES: ${{ inputs.generate_release_notes }}
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < <(find artifacts -name '*.jar' | sort)
+          if [[ ${#FILES[@]} -ne 4 ]]; then
+            echo "Expected 4 jars, found ${#FILES[@]}" >&2
+            exit 1
+          fi
+          args=(release create "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --draft --title "AnvilCraft: GeOre Addition $RELEASE_TAG")
+          if [[ "$PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+          if [[ "$GENERATE_NOTES" == "true" ]]; then
+            args+=(--generate-notes)
+          else
+            args+=(--notes "AnvilCraft: GeOre Addition $RELEASE_TAG")
+          fi
+          gh "${args[@]}"
+
+  maven:
+    needs: [prepare, build]
+    if: ${{ !inputs.dry_run }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ${{ matrix.line }}
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
+          path: source
+          persist-credentials: false
+
+      - name: Setup Java ${{ matrix.java }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: ${{ matrix.java }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Publish to Maven
+        working-directory: source
+        env:
+          BUILD_TYPE: release
+          MAVEN_URL: ${{ secrets.MAVEN_URL }}
+          MAVEN_USERNAME: ${{ secrets.MAVEN_USER }}
+          MAVEN_PASSWORD: ${{ secrets.MAVEN_PASS }}
+        run: |
+          if [[ -z "${MAVEN_URL:-}" ]]; then
+            echo "MAVEN_URL is not configured; skipping Maven publication."
+            exit 0
+          fi
+          ./gradlew publish -Pmod_version="${RELEASE_TAG}" --console=plain
+
+  mod-sites:
+    needs: [prepare, build]
+    if: ${{ !inputs.dry_run && (vars.MODRINTH_ID != '' || vars.CURSEFORGE_ID != '') }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download ${{ matrix.line }}
+        uses: actions/download-artifact@v8
+        with:
+          name: build-${{ matrix.line }}
+          path: dist
+
+      - name: Publish to mod sites
+        uses: KirA-NT/mc-publish@v3.3.2
+        with:
+          name: "AnvilCraft: GeOre Addition ${{ matrix.line }} ${{ needs.prepare.outputs.version }}"
+          version: ${{ needs.prepare.outputs.version }}
+          version-type: ${{ needs.prepare.outputs.prerelease == 'true' && 'beta' || 'release' }}
+          game-versions: ${{ matrix.line }}
+          loaders: neoforge
+          java: ${{ matrix.java }}
+          fail-mode: skip
+          changelog: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.prepare.outputs.version }}
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/*.jar
+
+  publish:
+    needs: [prepare, seal]
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          if [[ "$PRERELEASE" == "true" ]]; then
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          else
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi

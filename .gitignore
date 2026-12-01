@@ -1,0 +1,14 @@
+# 版本工作树由 git worktree 管理，不进入主工作树索引
+/1.21.1/
+/26.1.2/
+
+# 编辑器与系统文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.log
+*.tmp
