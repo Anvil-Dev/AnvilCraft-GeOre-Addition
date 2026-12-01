@@ -42,6 +42,7 @@ jobs:
         with:
           file: gradle/libs.versions.toml
           fields: |
+            versions.minecraft
             versions.neoforge
             versions.anvilcraft
             versions.geore
@@ -84,11 +85,11 @@ jobs:
         continue-on-error: false
         with:
           mod_loader: neoforge
+          minecraft_version: ${{ steps.versions.outputs.versions_minecraft }}
           loader_version: ${{ steps.versions.outputs.versions_neoforge }}
           mods: ${{ steps.jar.outputs.path }}
           maven-repos: |
             https://server.cjsah.net:1002/maven/releases/
-            https://api.modrinth.com/maven
           maven-mods: |
             dev.dubhe:anvilcraft-neoforge-26.1.2:${{ steps.versions.outputs.versions_anvilcraft }}
-            maven.modrinth:geore:${{ steps.versions.outputs.versions_geore }}
+          extra-mods: geore:${{ steps.versions.outputs.versions_geore }}
