@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:super_heating",
+  "ingredients": [
+    {
+      "items": "geore:copper_shard"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:copper_ingot"
+    }
+  ]
+}

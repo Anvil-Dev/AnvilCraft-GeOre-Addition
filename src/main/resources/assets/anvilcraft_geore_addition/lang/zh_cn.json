@@ -1,3 +1,12 @@
 {
-  "component_content.anvilcraft.mod_name.anvilcraft_geore_addition": "铁砧工艺：晶洞附加"
+  "component_content.anvilcraft.mod_name.anvilcraft_geore_addition": "铁砧工艺：晶洞附加",
+  "block.geore.titanium_block": "钛晶块",
+  "block.geore.budding_titanium": "钛晶母岩",
+  "block.geore.small_titanium_bud": "小型钛晶芽",
+  "block.geore.medium_titanium_bud": "中型钛晶芽",
+  "block.geore.large_titanium_bud": "大型钛晶芽",
+  "block.geore.titanium_cluster": "钛晶簇",
+  "block.geore.titanium_tinted_glass": "钛晶染色玻璃",
+  "item.geore.titanium_shard": "钛晶碎片",
+  "item.geore.titanium_spyglass": "钛晶望远镜"
 }

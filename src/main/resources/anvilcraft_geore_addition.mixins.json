@@ -3,7 +3,12 @@
   "minVersion": "0.8",
   "package": "dev.anvilcraft.addon.geore.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "BuddingGeoreBlockMixin",
+    "GeodeItemMixin",
+    "GeOreRegistryMixin",
+    "ShockContextMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

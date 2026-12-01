@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:super_heating",
+  "ingredients": [
+    {
+      "items": "geore:uranium_shard"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "anvilcraft:uranium_ingot"
+    }
+  ]
+}

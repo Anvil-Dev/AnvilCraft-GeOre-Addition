@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:vibranium_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:vibranium_shard"
+    }
+  ]
+}

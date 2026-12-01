@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:copper_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:copper_shard"
+    }
+  ]
+}

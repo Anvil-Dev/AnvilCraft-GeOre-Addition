@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:platinum_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:platinum_shard"
+    }
+  ]
+}
