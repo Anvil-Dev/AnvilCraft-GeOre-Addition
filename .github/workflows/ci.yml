@@ -95,14 +95,14 @@ jobs:
         continue-on-error: false
         with:
           mod_loader: neoforge
+          minecraft_version: ${{ steps.versions.outputs.versions_minecraft }}
           loader_version: ${{ steps.versions.outputs.versions_neoforge }}
           mods: ${{ steps.jar.outputs.path }}
           maven-repos: |
             https://server.cjsah.net:1002/maven/releases/
-            https://api.modrinth.com/maven
           maven-mods: |
             dev.dubhe:anvilcraft-neoforge-1.21.1:${{ steps.versions.outputs.versions_anvilcraft }}
-            maven.modrinth:geore:${{ steps.versions.outputs.versions_geore }}
+          extra-mods: geore:${{ steps.versions.outputs.versions_geore }}
 
       - name: Publish Mod
         if: ${{ vars.MODRINTH_ID != '' || vars.CURSEFORGE_ID != '' }}
