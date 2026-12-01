@@ -1,4 +1,4 @@
-name: CI for AnvilCraft: GeOre Addition
+name: "CI for AnvilCraft: GeOre Addition"
 on:
   workflow_dispatch:
   push:
