@@ -1,6 +1,7 @@
 package dev.anvilcraft.addon.geore.api;
 
 import com.shynieke.geore.registry.GeOreBlockReg;
+import com.shynieke.geore.registry.GeOreRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -10,13 +11,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Supplier;
 
 /**
@@ -27,9 +28,9 @@ import java.util.function.Supplier;
  * 未调用这些方法的默认行为。
  */
 public final class GeOreIntegrationApi {
-    private static final List<GeOreBlockReg> EXTRA_GEODE_TYPES = new ArrayList<>();
-    private static final Map<ResourceLocation, LootEntry> BUDDING_LOOT = new HashMap<>();
-    private static final Set<ResourceLocation> DETECTABLE_BLOCKS = new HashSet<>();
+    private static final List<GeOreBlockReg> EXTRA_GEODE_TYPES = new CopyOnWriteArrayList<>();
+    private static final Map<ResourceLocation, LootEntry> BUDDING_LOOT = new ConcurrentHashMap<>();
+    private static final Set<ResourceLocation> DETECTABLE_BLOCKS = ConcurrentHashMap.newKeySet();
 
     private GeOreIntegrationApi() {
     }
@@ -51,6 +52,14 @@ public final class GeOreIntegrationApi {
         Supplier<Item> shard,
         int spyglassColor
     ) {
+        if (!name.matches("[a-z0-9_]+")) {
+            throw new IllegalArgumentException("name must match [a-z0-9_]+");
+        }
+        boolean duplicate = GeOreRegistry.getGeOres().stream()
+            .anyMatch(reg -> reg.getName().equals(name));
+        if (duplicate) {
+            throw new IllegalArgumentException("geode type already registered: " + name);
+        }
         GeOreBlockReg reg = new GeOreBlockReg(name, color, shard, spyglassColor);
         EXTRA_GEODE_TYPES.add(reg);
         return reg;
@@ -59,7 +68,7 @@ public final class GeOreIntegrationApi {
     /**
      * 为指定母岩的掉落表追加晶洞物品。
      *
-     * <p>掉落池在战利品表加载阶段追加，方块本身不需要自带战利品表文件。
+     * <p>掉落池在战利品表加载阶段追加，方块本身不需要自带战利品表文件。同一母岩重复登记时，后一次覆盖前一次。
      *
      * @param budding 母岩方块
      * @param item 追加掉落的物品
@@ -75,10 +84,14 @@ public final class GeOreIntegrationApi {
     /**
      * 登记一种可被铁砧工艺晶洞物品识别的方块。
      *
-     * @param block 目标方块
+     * @param block 目标方块，必须已完成注册
      */
     public static void registerDetectableBlock(Block block) {
-        DETECTABLE_BLOCKS.add(BuiltInRegistries.BLOCK.getKey(block));
+        ResourceLocation id = Objects.requireNonNull(
+            BuiltInRegistries.BLOCK.getKey(block),
+            "block is not registered: " + block
+        );
+        DETECTABLE_BLOCKS.add(id);
     }
 
     /**

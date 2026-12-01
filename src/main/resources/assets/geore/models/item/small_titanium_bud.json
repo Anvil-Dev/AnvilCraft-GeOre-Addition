@@ -4,7 +4,14 @@
     "layer0": "geore:block/small_titanium_bud"
   },
   "display": {
-    "third_person_right_hand": {
+    "fixed": {
+      "translation": [
+        0,
+        7,
+        0
+      ]
+    },
+    "thirdperson_righthand": {
       "rotation": [
         0,
         -90,
@@ -19,13 +26,6 @@
         0.68,
         0.68,
         0.68
-      ]
-    },
-    "fixed": {
-      "translation": [
-        0,
-        7,
-        0
       ]
     }
   }

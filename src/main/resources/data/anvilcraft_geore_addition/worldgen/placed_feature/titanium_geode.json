@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "anvilcraft_geore_addition:titanium_geode_chance",
-      "chance": 0.15
+      "chance": 0.0375
     },
     {
       "type": "minecraft:in_square"

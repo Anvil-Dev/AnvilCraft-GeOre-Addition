@@ -5,6 +5,7 @@ import dev.anvilcraft.addon.geore.api.GeOreIntegrationApi;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -25,6 +26,7 @@ public final class LootTableEventListener {
             .setRolls(ConstantValue.exactly(1))
             .add(LootItem.lootTableItem(entry.item())
                 .apply(SetItemCountFunction.setCount(ConstantValue.exactly(entry.count()))))
+            .when(ExplosionCondition.survivesExplosion())
             .build());
     }
 }
