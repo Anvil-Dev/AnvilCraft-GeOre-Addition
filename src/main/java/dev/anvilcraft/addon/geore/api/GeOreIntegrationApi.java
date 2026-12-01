@@ -81,18 +81,41 @@ public final class GeOreIntegrationApi {
         DETECTABLE_BLOCKS.add(BuiltInRegistries.BLOCK.getKey(block));
     }
 
+    /**
+     * 查询方块是否已被登记为铁砧工艺晶洞物品的探测目标。
+     *
+     * @param state 待查询的方块状态
+     * @return 已登记返回 {@code true}
+     */
     public static boolean isDetectableBlock(BlockState state) {
         return DETECTABLE_BLOCKS.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
     }
 
+    /**
+     * 返回本模组追加的 GeOre 材料，供 GeOre 的晶洞列表合并。
+     *
+     * @return 只读的追加材料列表
+     */
     public static List<GeOreBlockReg> getExtraGeodeTypes() {
         return Collections.unmodifiableList(EXTRA_GEODE_TYPES);
     }
 
+    /**
+     * 按战利品表 ID 查询母岩的追加掉落。
+     *
+     * @param tableId 战利品表 ID
+     * @return 未登记时返回 {@code null}
+     */
     public static @Nullable LootEntry getBuddingLoot(ResourceLocation tableId) {
         return BUDDING_LOOT.get(tableId);
     }
 
+    /**
+     * 母岩追加掉落的物品与数量。
+     *
+     * @param item 掉落物品
+     * @param count 掉落数量
+     */
     public record LootEntry(ItemLike item, int count) {
     }
 }
