@@ -20,7 +20,7 @@ publishing {
     repositories {
         // Add repositories to publish to here.
         def MAVEN_URL = System.getenv("MAVEN_URL")
-        if (MAVEN_URL != null) {
+        if (MAVEN_URL != null && !MAVEN_URL.isBlank()) {
             maven {
                 url MAVEN_URL
                 credentials {
