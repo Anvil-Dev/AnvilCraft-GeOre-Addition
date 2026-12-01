@@ -36,6 +36,7 @@
     "anvilcraft:tungsten_block",
     "anvilcraft:lead_block",
     "anvilcraft:silver_block",
-    "anvilcraft:uranium_block"
+    "anvilcraft:uranium_block",
+    "minecraft:amethyst_block"
   ]
 }
