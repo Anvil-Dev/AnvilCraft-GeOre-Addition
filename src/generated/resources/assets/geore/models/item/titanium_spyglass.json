@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "geore:item/titanium_spyglass"
+    "layer0": "anvilcraft_geore_addition:item/titanium_spyglass"
   }
 }

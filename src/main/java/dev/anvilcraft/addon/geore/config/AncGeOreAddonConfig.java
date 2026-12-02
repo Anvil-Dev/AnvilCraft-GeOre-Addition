@@ -1,13 +1,14 @@
 package dev.anvilcraft.addon.geore.config;
 
 import com.google.gson.annotations.SerializedName;
+import dev.anvilcraft.addon.geore.AncGeOreAddon;
 import dev.anvilcraft.lib.v2.config.BoundedDiscrete;
 import dev.anvilcraft.lib.v2.config.Comment;
 import dev.anvilcraft.lib.v2.config.Config;
 import net.neoforged.fml.config.ModConfig;
 
-@Config(name = "anvilcraft_geore_addition", type = ModConfig.Type.COMMON)
-public final class AnvilCraftGeOreAdditionConfig {
+@Config(name = AncGeOreAddon.MOD_ID, type = ModConfig.Type.SERVER)
+public final class AncGeOreAddonConfig {
     @SerializedName("Geode Search Radius")
     @Comment("Controls the maximum search radius of GeOre geode items, in blocks")
     @BoundedDiscrete(min = 8, max = 128)

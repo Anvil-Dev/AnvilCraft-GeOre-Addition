@@ -1,4 +1,4 @@
-package dev.anvilcraft.addon.geore.registry;
+package dev.anvilcraft.addon.geore.init;
 
 import com.shynieke.geore.registry.GeOreBlockReg;
 import com.shynieke.geore.registry.GeOreRegistry;
@@ -13,10 +13,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class ModGeodes {
+public final class AgoaGeodes {
     private static final Map<Identifier, ItemEntry<GeodeItem>> DROPS = new HashMap<>();
 
-    private ModGeodes() {
+    private AgoaGeodes() {
     }
 
     public static GeOreBlockReg geore(String name) {
@@ -27,21 +27,22 @@ public final class ModGeodes {
     }
 
     public static void initDrops() {
-        DROPS.clear();
-        for (ModItems.GeodeType type : ModItems.GEODES.values()) {
-            ResourceKey<LootTable> lootTable = geore(type.material().name())
+        AgoaGeodes.DROPS.clear();
+        for (Map.Entry<String, ItemEntry<GeodeItem>> type : AgoaItems.GEODES.entrySet()) {
+            ResourceKey<LootTable> lootTable = AgoaGeodes.geore(type.getKey())
                 .getBudding()
                 .get()
                 .getLootTable()
-                .orElseThrow(() -> new IllegalStateException("Missing budding loot table: " + type.material().name()));
-            DROPS.put(lootTable.identifier(), type.item());
+                .orElseThrow(() -> new IllegalStateException("Missing budding loot table: " + type.getKey()));
+            AgoaGeodes.DROPS.put(lootTable.identifier(), type.getValue());
         }
     }
 
-    public static @Nullable ItemEntry<GeodeItem> dropFor(Identifier table) {
-        if (DROPS.isEmpty()) {
-            initDrops();
+    @Nullable
+    public static ItemEntry<GeodeItem> dropFor(Identifier table) {
+        if (AgoaGeodes.DROPS.isEmpty()) {
+            AgoaGeodes.initDrops();
         }
-        return DROPS.get(table);
+        return AgoaGeodes.DROPS.get(table);
     }
 }

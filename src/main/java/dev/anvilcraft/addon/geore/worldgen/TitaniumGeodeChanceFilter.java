@@ -15,7 +15,7 @@ public final class TitaniumGeodeChanceFilter extends PlacementFilter {
             Codec.floatRange(0.0F, 1.0F).fieldOf("chance").forGetter(TitaniumGeodeChanceFilter::chance)
         ).apply(instance, TitaniumGeodeChanceFilter::new)
     );
-    public static final PlacementModifierType<TitaniumGeodeChanceFilter> TYPE = () -> CODEC;
+    public static final PlacementModifierType<TitaniumGeodeChanceFilter> TYPE = () -> TitaniumGeodeChanceFilter.CODEC;
 
     private final float chance;
 
@@ -34,6 +34,6 @@ public final class TitaniumGeodeChanceFilter extends PlacementFilter {
 
     @Override
     public PlacementModifierType<?> type() {
-        return TYPE;
+        return TitaniumGeodeChanceFilter.TYPE;
     }
 }

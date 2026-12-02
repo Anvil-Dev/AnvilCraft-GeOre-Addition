@@ -1,19 +1,20 @@
-package dev.anvilcraft.addon.geore.registry;
+package dev.anvilcraft.addon.geore.init;
 
+import dev.anvilcraft.addon.geore.AncGeOreAddon;
 import dev.anvilcraft.addon.geore.worldgen.TitaniumGeodeChanceFilter;
 import dev.anvilcraft.lib.v2.registrum.util.entry.RegistryEntry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-public final class ModPlacementModifiers {
+public final class AgoaPlacementModifiers {
     public static final RegistryEntry<PlacementModifierType<?>, PlacementModifierType<?>> TITANIUM_GEODE_CHANCE =
-        ModRegistries.REGISTRUM.simple(
+        AncGeOreAddon.REGISTRUM.simple(
             "titanium_geode_chance",
             Registries.PLACEMENT_MODIFIER_TYPE,
             () -> TitaniumGeodeChanceFilter.TYPE
         );
 
-    private ModPlacementModifiers() {
+    private AgoaPlacementModifiers() {
     }
 
     public static void init() {

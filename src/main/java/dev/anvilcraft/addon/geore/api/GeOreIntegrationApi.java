@@ -48,7 +48,7 @@ public final class GeOreIntegrationApi {
             throw new IllegalArgumentException("geode type already registered: " + name);
         }
         GeOreBlockReg reg = new GeOreBlockReg(name, color, shard, spyglassColor);
-        EXTRA_GEODE_TYPES.add(reg);
+        GeOreIntegrationApi.EXTRA_GEODE_TYPES.add(reg);
         return reg;
     }
 
@@ -58,6 +58,6 @@ public final class GeOreIntegrationApi {
      * @return 不可变的追加类型列表
      */
     public static List<GeOreBlockReg> getExtraGeodeTypes() {
-        return Collections.unmodifiableList(EXTRA_GEODE_TYPES);
+        return Collections.unmodifiableList(GeOreIntegrationApi.EXTRA_GEODE_TYPES);
     }
 }

@@ -1,7 +1,7 @@
 package dev.anvilcraft.addon.geore.item;
 
-import dev.anvilcraft.addon.geore.config.AnvilCraftGeOreAdditionConfig;
-import dev.anvilcraft.addon.geore.config.GeOreConfig;
+import dev.anvilcraft.addon.geore.AncGeOreAddon;
+import dev.anvilcraft.addon.geore.config.AncGeOreAddonConfig;
 import dev.dubhe.anvilcraft.util.BlockHighlightUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -38,7 +38,7 @@ public class GeodeItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand usedHand) {
         ItemStack itemStack = player.getItemInHand(usedHand);
         BlockPos pos = player.getOnPos().below();
-        AnvilCraftGeOreAdditionConfig config = GeOreConfig.CONFIG;
+        AncGeOreAddonConfig config = AncGeOreAddon.CONFIG;
         player.getCooldowns().addCooldown(itemStack, config.geodeSearchCooldown * 20);
         if (!level.isClientSide()) {
             return InteractionResult.SUCCESS;
