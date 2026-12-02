@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "anvilcraft:mun",
-  "features": "anvilcraft_geore_addition:titanium_geode",
-  "step": "local_modifications"
-}

@@ -1,0 +1,27 @@
+{
+  "feature": "anvilcraft_geore_addition:titanium_geode",
+  "placement": [
+    {
+      "type": "anvilcraft_geore_addition:titanium_geode_chance",
+      "chance": 0.0375
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 30
+        },
+        "min_inclusive": {
+          "above_bottom": 6
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
