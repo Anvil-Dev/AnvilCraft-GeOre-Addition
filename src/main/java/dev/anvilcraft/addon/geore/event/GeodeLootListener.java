@@ -1,8 +1,7 @@
 package dev.anvilcraft.addon.geore.event;
 
-import dev.anvilcraft.addon.geore.AnvilCraftGeOreAddition;
 import dev.anvilcraft.addon.geore.item.GeodeItem;
-import dev.anvilcraft.addon.geore.registry.ModGeodes;
+import dev.anvilcraft.addon.geore.init.AgoaGeodes;
 import dev.anvilcraft.lib.v2.registrum.util.entry.ItemEntry;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -13,14 +12,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 
-@EventBusSubscriber(modid = AnvilCraftGeOreAddition.MOD_ID)
+@EventBusSubscriber
 public final class GeodeLootListener {
     private GeodeLootListener() {
     }
 
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
-        ItemEntry<GeodeItem> entry = ModGeodes.dropFor(event.getName());
+        ItemEntry<GeodeItem> entry = AgoaGeodes.dropFor(event.getName());
         if (entry == null) {
             return;
         }

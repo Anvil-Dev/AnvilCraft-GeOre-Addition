@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "geore:block/large_titanium_bud"
+    "cross": "anvilcraft_geore_addition:block/large_titanium_bud"
   }
 }

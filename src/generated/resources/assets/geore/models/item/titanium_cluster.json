@@ -10,6 +10,6 @@
     }
   },
   "textures": {
-    "layer0": "geore:block/titanium_cluster"
+    "layer0": "anvilcraft_geore_addition:block/titanium_cluster"
   }
 }

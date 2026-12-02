@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cube_all",
   "render_type": "minecraft:translucent",
   "textures": {
-    "all": "geore:block/titanium_tinted_glass"
+    "all": "anvilcraft_geore_addition:block/titanium_tinted_glass"
   }
 }

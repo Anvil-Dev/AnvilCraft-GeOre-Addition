@@ -1,12 +1,11 @@
-package dev.anvilcraft.addon.geore.registry;
+package dev.anvilcraft.addon.geore.init;
 
 import com.shynieke.geore.registry.GeOreBlockReg;
-import com.shynieke.geore.registry.GeOreRegistry;
 import dev.anvilcraft.addon.geore.api.GeOreIntegrationApi;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.MapColor;
 
-public final class TitaniumGeode {
+public final class AgoaBlocks {
     public static final GeOreBlockReg TITANIUM = GeOreIntegrationApi.registerGeodeType(
         "titanium",
         MapColor.COLOR_LIGHT_GRAY,
@@ -14,7 +13,7 @@ public final class TitaniumGeode {
         0x8F9AA6
     );
 
-    private TitaniumGeode() {
+    private AgoaBlocks() {
     }
 
     public static void init() {

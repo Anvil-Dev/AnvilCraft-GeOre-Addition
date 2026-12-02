@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "geore:block/titanium_cluster"
+    "cross": "anvilcraft_geore_addition:block/titanium_cluster"
   }
 }

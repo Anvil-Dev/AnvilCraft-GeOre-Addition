@@ -1,4 +1,4 @@
-package dev.anvilcraft.addon.geore.registry;
+package dev.anvilcraft.addon.geore.init;
 
 import com.shynieke.geore.registry.GeOreBlockReg;
 import com.shynieke.geore.registry.GeOreRegistry;
@@ -10,10 +10,10 @@ import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class ModGeodes {
+public final class AgoaGeodes {
     private static final Map<ResourceLocation, ItemEntry<GeodeItem>> DROPS = new HashMap<>();
 
-    private ModGeodes() {
+    private AgoaGeodes() {
     }
 
     public static GeOreBlockReg geore(String name) {
@@ -24,18 +24,18 @@ public final class ModGeodes {
     }
 
     public static void initDrops() {
-        DROPS.clear();
-        for (ModItems.GeodeType type : ModItems.GEODES.values()) {
-            ResourceLocation table = geore(type.material().name()).getBudding().get().getLootTable().location();
-            DROPS.put(table, type.item());
+        AgoaGeodes.DROPS.clear();
+        for (Map.Entry<String, ItemEntry<GeodeItem>> type : AgoaItems.GEODES.entrySet()) {
+            ResourceLocation table = AgoaGeodes.geore(type.getKey()).getBudding().get().getLootTable().location();
+            AgoaGeodes.DROPS.put(table, type.getValue());
         }
     }
 
     @Nullable
     public static ItemEntry<GeodeItem> dropFor(ResourceLocation table) {
-        if (DROPS.isEmpty()) {
-            initDrops();
+        if (AgoaGeodes.DROPS.isEmpty()) {
+            AgoaGeodes.initDrops();
         }
-        return DROPS.get(table);
+        return AgoaGeodes.DROPS.get(table);
     }
 }

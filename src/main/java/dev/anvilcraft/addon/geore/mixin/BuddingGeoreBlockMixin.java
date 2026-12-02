@@ -38,6 +38,11 @@ public abstract class BuddingGeoreBlockMixin implements IBrokenCrystalsBudding {
 
     @Override
     public void anvilcraft$tryGrowBuds(Level level, BlockPos pos, BlockState state) {
+        AmethystClusterBlock smallBud = this.smallSupplier.get();
+        AmethystClusterBlock mediumBud = this.mediumSupplier.get();
+        AmethystClusterBlock largeBud = this.largeSupplier.get();
+        AmethystClusterBlock cluster = this.clusterSupplier.get();
+
         List<Direction> budDirs = new ArrayList<>();
         for (Direction dir : Direction.values()) {
             BlockPos neighborPos = pos.relative(dir);
@@ -46,9 +51,9 @@ public abstract class BuddingGeoreBlockMixin implements IBrokenCrystalsBudding {
                 BuddingAmethystBlock.canClusterGrowAtState(neighborState)
                 || (neighborState.getBlock() instanceof AmethystClusterBlock
                     && neighborState.getValue(AmethystClusterBlock.FACING) == dir
-                    && (neighborState.is(this.smallSupplier.get())
-                        || neighborState.is(this.mediumSupplier.get())
-                        || neighborState.is(this.largeSupplier.get())))
+                    && (neighborState.is(smallBud)
+                        || neighborState.is(mediumBud)
+                        || neighborState.is(largeBud)))
             ) {
                 budDirs.add(dir);
             }
@@ -63,15 +68,15 @@ public abstract class BuddingGeoreBlockMixin implements IBrokenCrystalsBudding {
 
         @Nullable Block advancedBud = null;
         if (budState.getBlock() instanceof AmethystClusterBlock) {
-            if (budState.is(this.smallSupplier.get())) {
-                advancedBud = this.mediumSupplier.get();
-            } else if (budState.is(this.mediumSupplier.get())) {
-                advancedBud = this.largeSupplier.get();
-            } else if (budState.is(this.largeSupplier.get())) {
-                advancedBud = this.clusterSupplier.get();
+            if (budState.is(smallBud)) {
+                advancedBud = mediumBud;
+            } else if (budState.is(mediumBud)) {
+                advancedBud = largeBud;
+            } else if (budState.is(largeBud)) {
+                advancedBud = cluster;
             }
         } else if (BuddingAmethystBlock.canClusterGrowAtState(budState)) {
-            advancedBud = this.smallSupplier.get();
+            advancedBud = smallBud;
         }
         if (advancedBud == null) {
             return;
@@ -94,13 +99,14 @@ public abstract class BuddingGeoreBlockMixin implements IBrokenCrystalsBudding {
         BlockState state,
         BiConsumer<BlockPos, BlockState> breaker
     ) {
+        AmethystClusterBlock cluster = this.clusterSupplier.get();
         for (Direction dir : Direction.values()) {
             BlockPos neighborPos = pos.relative(dir);
             BlockState neighborState = level.getBlockState(neighborPos);
             if (
                 neighborState.getBlock() instanceof AmethystClusterBlock
                 && neighborState.getValue(AmethystClusterBlock.FACING) == dir
-                && neighborState.is(this.clusterSupplier.get())
+                && neighborState.is(cluster)
             ) {
                 breaker.accept(neighborPos, neighborState);
             }

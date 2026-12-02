@@ -10,6 +10,6 @@
     }
   },
   "textures": {
-    "layer0": "geore:block/large_titanium_bud"
+    "layer0": "anvilcraft_geore_addition:block/large_titanium_bud"
   }
 }
