@@ -1,6 +1,6 @@
 package dev.anvilcraft.addon.geore.mixin;
 
-import dev.anvilcraft.addon.geore.AnvilCraftGeOreAddition;
+import dev.anvilcraft.addon.geore.registry.ModTags;
 import dev.dubhe.anvilcraft.event.giantanvil.shock.ShockContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -21,7 +21,7 @@ public abstract class ShockContextMixin {
             return;
         }
         ShockContext context = (ShockContext) (Object) this;
-        if (context.testCorner(AnvilCraftGeOreAddition.BROKEN_CRYSTALS_CORNER)) {
+        if (context.testCorner(ModTags.BROKEN_CRYSTALS_CORNER)) {
             cir.setReturnValue(true);
         }
     }

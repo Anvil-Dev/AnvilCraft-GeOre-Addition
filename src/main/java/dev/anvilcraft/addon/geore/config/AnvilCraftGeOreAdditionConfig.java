@@ -1,23 +1,25 @@
 package dev.anvilcraft.addon.geore.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.google.gson.annotations.SerializedName;
+import dev.anvilcraft.lib.v2.config.BoundedDiscrete;
+import dev.anvilcraft.lib.v2.config.Comment;
+import dev.anvilcraft.lib.v2.config.Config;
+import net.neoforged.fml.config.ModConfig;
 
+@Config(name = "anvilcraft_geore_addition", type = ModConfig.Type.COMMON)
 public final class AnvilCraftGeOreAdditionConfig {
-    private static final ModConfigSpec.BooleanValue GEODE_ITEM_INTEGRATION;
-    public static final ModConfigSpec SPEC;
+    @SerializedName("Geode Search Radius")
+    @Comment("Controls the maximum search radius of GeOre geode items, in blocks")
+    @BoundedDiscrete(min = 8, max = 128)
+    public int geodeSearchRadius = 64;
 
-    static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-        GEODE_ITEM_INTEGRATION = builder
-            .comment("启用铁砧工艺晶洞物品集成：GeOre 母岩被挖掘时掉落 anvilcraft:geode，并让该物品识别 GeOre 晶洞方块。默认关闭，客户端与服务端都需开启，修改后重启生效。")
-            .define("enableAnvilCraftGeodeItemIntegration", false);
-        SPEC = builder.build();
-    }
+    @SerializedName("Geode Search Interval")
+    @Comment("Controls the step between checked positions of GeOre geode items, in blocks")
+    @BoundedDiscrete(min = 1, max = 16)
+    public int geodeSearchInterval = 4;
 
-    private AnvilCraftGeOreAdditionConfig() {
-    }
-
-    public static boolean geodeItemIntegrationEnabled() {
-        return GEODE_ITEM_INTEGRATION.get();
-    }
+    @SerializedName("Geode Search Cooldown")
+    @Comment("Controls the cooldown of GeOre geode items, in seconds")
+    @BoundedDiscrete(min = 0, max = 60)
+    public int geodeSearchCooldown = 5;
 }
