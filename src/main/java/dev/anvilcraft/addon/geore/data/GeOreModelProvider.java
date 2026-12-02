@@ -72,7 +72,7 @@ public final class GeOreModelProvider implements DataProvider {
         this.save("models/item", "large_titanium_bud", budItem("large_titanium_bud", 4, false));
         this.save("models/item", "titanium_cluster", clusterItem());
         this.save("models/item", "titanium_shard", generated("geore:item/titanium_shard"));
-        this.save("models/item", "titanium_spyglass_gui", parent("minecraft:item/spyglass"));
+        this.save("models/item", "titanium_spyglass_gui", spyglassGui());
         this.save("models/item", "titanium_spyglass_in_hand", spyglassInHand());
         this.save("models/item", "titanium_spyglass", spyglass());
     }
@@ -166,9 +166,17 @@ public final class GeOreModelProvider implements DataProvider {
         return json;
     }
 
+    private JsonObject spyglassGui() {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", NAMESPACE + ":item/titanium_spyglass");
+        JsonObject json = parent("minecraft:item/spyglass");
+        json.add("textures", textures);
+        return json;
+    }
+
     private JsonObject spyglassInHand() {
         JsonObject textures = new JsonObject();
-        textures.addProperty("spyglass", "minecraft:item/spyglass_model");
+        textures.addProperty("spyglass", NAMESPACE + ":item/titanium_spyglass_model");
         JsonObject json = parent("minecraft:item/spyglass_in_hand");
         json.add("textures", textures);
         return json;
