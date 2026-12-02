@@ -127,3 +127,6 @@ ref/
 /AGENT.md
 .port-ref/
 /.vscode
+
+# Data generator cache
+src/generated/resources/.cache/
