@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:diamond_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:diamond_shard"
+    }
+  ]
+}

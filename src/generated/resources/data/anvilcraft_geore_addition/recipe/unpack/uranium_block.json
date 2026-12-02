@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:uranium_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:uranium_shard"
+    }
+  ]
+}

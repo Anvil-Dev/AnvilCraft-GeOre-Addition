@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:monazite_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:monazite_shard"
+    }
+  ]
+}

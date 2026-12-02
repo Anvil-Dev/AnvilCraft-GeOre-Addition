@@ -1,0 +1,14 @@
+{
+  "type": "anvilcraft:unpack",
+  "ingredients": [
+    {
+      "items": "geore:coal_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "geore:coal_shard"
+    }
+  ]
+}

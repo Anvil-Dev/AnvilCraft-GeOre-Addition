@@ -10,19 +10,23 @@ import static dev.anvilcraft.addon.geore.AncGeOreAddon.REGISTRUM;
 
 public final class AncGeOreAddonDatagen {
     @SuppressWarnings("Convert2Lambda") // F**king class loading issue
-    private static final Supplier<Runnable> INITIALIZER = () -> new Runnable() {
+    private static final Supplier<Runnable> CLIENT_INITIALIZER = () -> new Runnable() {
         @Override
         public void run() {
             REGISTRUM.addDataGenerator(ProviderType.LANG, AgoaLangHandler::init);
             REGISTRUM.addDataGenerator(ProviderType.ITEM_MODEL, AgoaItemModelsHandler::init);
             REGISTRUM.addDataGenerator(ProviderType.BLOCKSTATE, AgoaBlockStatesHandler::init);
-            REGISTRUM.addDataGenerator(ProviderType.BLOCK_TAGS, AgoaTagsHandler::initBlock);
         }
     };
 
     public static void init() {
+        AgoaWorldgenHandler.init();
+        REGISTRUM.addDataGenerator(ProviderType.RECIPE, AgoaRecipeHandler::init);
+        REGISTRUM.addDataGenerator(ProviderType.BLOCK_TAGS, AgoaTagsHandler::initBlock);
+        REGISTRUM.addDataGenerator(ProviderType.ITEM_TAGS, AgoaTagsHandler::initItem);
+        REGISTRUM.addDataGenerator(ProviderType.LOOT, AgoaLootHandler::init);
         if (FMLLoader.getCurrent().getDist() == Dist.CLIENT) {
-            AncGeOreAddonDatagen.INITIALIZER.get().run();
+            AncGeOreAddonDatagen.CLIENT_INITIALIZER.get().run();
         }
     }
 }
