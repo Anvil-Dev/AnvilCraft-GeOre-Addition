@@ -33,7 +33,7 @@ public final class AgoaItems {
             TagKey<Block> blocks = TagKey.create(Registries.BLOCK, AncGeOreAddon.of("geores/" + name));
             ItemEntry<GeodeItem> item = REGISTRUM
                 .item(name + "_geode", properties -> new GeodeItem(properties, blocks))
-                .lang(FormattingUtil.toEnglishName(name))
+                .lang(FormattingUtil.toEnglishName(name) + " Geode")
                 .tab(AgoaItems.GEORE_TAB)
                 .register();
             geodes.put(name, item);
