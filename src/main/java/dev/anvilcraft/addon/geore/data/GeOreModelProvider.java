@@ -144,7 +144,7 @@ public final class GeOreModelProvider implements DataProvider {
 
     private JsonObject spyglassInHand() {
         JsonObject textures = new JsonObject();
-        textures.addProperty("spyglass", "minecraft:item/spyglass_model");
+        textures.addProperty("spyglass", NAMESPACE + ":item/titanium_spyglass_model");
         JsonObject json = parent("minecraft:item/spyglass_in_hand");
         json.add("textures", textures);
         return json;
@@ -152,7 +152,7 @@ public final class GeOreModelProvider implements DataProvider {
 
     private JsonObject spyglass() {
         JsonObject textures = new JsonObject();
-        textures.addProperty("layer0", "minecraft:item/spyglass");
+        textures.addProperty("layer0", NAMESPACE + ":item/titanium_spyglass");
         JsonObject json = parent("minecraft:item/generated");
         json.add("textures", textures);
         return json;

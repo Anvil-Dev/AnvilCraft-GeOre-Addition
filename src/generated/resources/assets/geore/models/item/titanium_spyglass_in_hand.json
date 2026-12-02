@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/spyglass_in_hand",
   "textures": {
-    "spyglass": "minecraft:item/spyglass_model"
+    "spyglass": "geore:item/titanium_spyglass_model"
   }
 }
