@@ -5,7 +5,7 @@ import com.shynieke.geore.registry.GeOreRegistry;
 import dev.anvilcraft.addon.geore.item.GeodeItem;
 import dev.anvilcraft.lib.v2.registrum.util.entry.ItemEntry;
 import net.minecraft.resources.ResourceLocation;
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -31,7 +31,8 @@ public final class ModGeodes {
         }
     }
 
-    public static @Nullable ItemEntry<GeodeItem> dropFor(ResourceLocation table) {
+    @Nullable
+    public static ItemEntry<GeodeItem> dropFor(ResourceLocation table) {
         if (DROPS.isEmpty()) {
             initDrops();
         }

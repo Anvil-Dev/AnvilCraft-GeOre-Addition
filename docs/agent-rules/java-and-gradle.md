@@ -8,11 +8,11 @@
 
 ## 空安全注解约束
 
-空安全注解包选用优先级：**JSpecify（`org.jspecify.annotations`） > Javax / JSR-305（`javax.annotation`） > JetBrains（`org.jetbrains.annotations`）**。若项目依赖中包含 JSpecify，必须优先使用 JSpecify 的 `@NullMarked`、`@Nullable` 等注解，禁止在同一模块中混用多套空安全注解。
+本工作树与 AnvilCraft 1.21 保持一致，使用 JSR-305（`javax.annotation`）与 Mojang 非空注解，禁止新增 JSpecify（`org.jspecify.annotations`）注解。
 
-当包（`package-info.java`）或类已启用默认全局非空（优先使用 JSpecify 的 `@NullMarked`；未引入 JSpecify 的存量项目兼容 `@MethodsReturnNonnullByDefault`、`@ParametersAreNonnullByDefault`、`@FieldsAreNonnullByDefault`）时，作用域内的所有返回值、参数、字段及泛型类型参数默认均为非空，禁止添加冗余的 `@NonNull` / `@Nonnull` / `@NotNull` 注解。
+包级默认全局非空使用 `@ParametersAreNonnullByDefault`、`@MethodsReturnNonnullByDefault`、`@FieldsAreNonnullByDefault`。启用后，作用域内的所有返回值、参数、字段及泛型类型参数默认均为非空，禁止添加冗余的 `@NonNull` / `@Nonnull` / `@NotNull` 注解。
 
-当返回值、参数或字段可能为 `null` 时，必须按上述优先级显式添加对应的 `@Nullable` 注解；解引用任何 `@Nullable` 对象前必须进行非空检查，防止触发 `NullPointerException`。
+当返回值、参数或字段可能为 `null` 时，必须使用 `javax.annotation.Nullable` 显式标注；解引用任何 `@Nullable` 对象前必须进行非空检查，防止触发 `NullPointerException`。
 
 ## 构建与数据生成验证
 

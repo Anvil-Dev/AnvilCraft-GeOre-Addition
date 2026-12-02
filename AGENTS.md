@@ -44,6 +44,8 @@ trigger: always-on
 
 本工作树对应 Minecraft 1.21.1，Java 版本为 21。修改不得改变 `gradle.properties` 中的 `minecraft_version_range` 与 `neo_version_range` 语义，也不得把 26.1.2 专用代码写入本工作树。跨版本同步修改时，必须在两个版本工作树分别提交。
 
+空安全注解使用 JSR-305（`javax.annotation`）与 Mojang 非空注解，参考 AnvilCraft 1.21；禁止使用 JSpecify。
+
 ## 维护要求
 
 修改规则时先定位对应专题文档，跨领域条款拆分到各自文档，根文件只保留每次任务强制执行的约束和索引。新增、删除或重命名专题文档时，必须同步更新本索引与工作树内 `README.md` 的结构说明。
