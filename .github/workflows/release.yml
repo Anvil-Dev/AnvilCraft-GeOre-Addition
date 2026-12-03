@@ -214,7 +214,7 @@ jobs:
 
   mod-sites:
     needs: [prepare, build]
-    if: ${{ !inputs.dry_run && (vars.MODRINTH_ID != '' || vars.CURSEFORGE_ID != '') }}
+    if: ${{ !inputs.dry_run }}
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -239,9 +239,9 @@ jobs:
           java: ${{ matrix.java }}
           fail-mode: skip
           changelog: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.prepare.outputs.version }}
-          modrinth-id: ${{ vars.MODRINTH_ID }}
+
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: dist/*.jar
 
