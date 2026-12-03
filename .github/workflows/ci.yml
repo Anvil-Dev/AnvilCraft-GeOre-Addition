@@ -105,7 +105,6 @@ jobs:
           extra-mods: geore:${{ steps.versions.outputs.versions_geore }}
 
       - name: Publish Mod
-        if: ${{ vars.MODRINTH_ID != '' || vars.CURSEFORGE_ID != '' }}
         uses: KirA-NT/mc-publish@v3.3.2
         continue-on-error: true
         with:
@@ -118,10 +117,10 @@ jobs:
           dependencies: |
             anvilcraft(required){modrinth:vuISAWPc}{curseforge:986251}
             geore(required){modrinth:Xw6zG9hl}{curseforge:530544}
-          modrinth-id: ${{ vars.MODRINTH_ID }}
+
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           modrinth-featured: true
-          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: |
             ${{ steps.jar.outputs.path }}
